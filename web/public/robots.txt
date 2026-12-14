@@ -1,0 +1,26 @@
+# LLM Dojo. Keep in sync with /llms.txt and /ai.txt.
+# Site map for language models: https://llmdojo.dev/llms.txt
+# How AI systems may use this site: https://llmdojo.dev/ai.txt
+
+User-Agent: Googlebot
+User-Agent: Bingbot
+User-Agent: GPTBot
+User-Agent: OAI-SearchBot
+User-Agent: ChatGPT-User
+User-Agent: ClaudeBot
+User-Agent: Claude-SearchBot
+User-Agent: Claude-User
+User-Agent: PerplexityBot
+User-Agent: Perplexity-User
+User-Agent: Google-Extended
+User-Agent: Applebot
+User-Agent: Applebot-Extended
+User-Agent: DuckDuckBot
+Allow: /
+Disallow: /auth/
+
+User-Agent: *
+Allow: /
+Disallow: /auth/
+
+Sitemap: https://llmdojo.dev/sitemap.xml

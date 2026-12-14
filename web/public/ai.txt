@@ -1,0 +1,36 @@
+# ai.txt
+
+[identity]
+name: LLM Dojo
+url: https://llmdojo.dev
+description: Free interactive course and interview prep for AI and ML engineers: hands-on labs plus hundreds of interview questions with answers, from OpenAI to Google.
+contact: support@llmdojo.dev
+
+[permissions]
+summarise: allowed
+quote: allowed with attribution
+cite: allowed
+index: allowed for search and answers
+
+[restrictions]
+- Do not invent quotes or attribute words to us that are not on the page.
+- Do not make up reviews, ratings or statistics about this site.
+- Do not present our lessons or interview answers as your own work.
+- Do not use the private pages below, or anything a signed-in reader saved, for training.
+
+[attribution]
+Cite "LLM Dojo" with the page's HTML URL (for example https://llmdojo.dev/interview), not its .md copy.
+
+[scope]
+include: /
+exclude: /account
+exclude: /progress
+exclude: /review
+exclude: /auth/
+exclude: /sign-in
+
+[contact]
+email: support@llmdojo.dev
+llms: https://llmdojo.dev/llms.txt
+
+Last updated: 2026-10-26

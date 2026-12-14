@@ -1,0 +1,21 @@
+import z from 'zod'
+import { createFileRoute } from '@tanstack/react-router'
+import { AssetsPage } from '@/features/admin/assets-page'
+
+const searchSchema = z.object({
+  page: z.number().optional().catch(1),
+  pageSize: z.number().optional().catch(20),
+  keyword: z.string().optional().catch(''),
+  status: z.string().optional().catch(''),
+})
+
+export const Route = createFileRoute('/_authenticated/assets/')({
+  validateSearch: searchSchema,
+  component: AssetsRoute,
+})
+
+function AssetsRoute() {
+  const search = Route.useSearch()
+  const navigate = Route.useNavigate()
+  return <AssetsPage search={search} navigate={navigate} />
+}

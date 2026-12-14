@@ -1,0 +1,130 @@
+# LLM Dojo
+
+> Free interactive course and interview prep for AI engineers, ML engineers and applied AI engineers. 492 interview questions with model answers, including questions candidates reported being asked at OpenAI, Anthropic, Mistral AI, Meta, Microsoft, Google, Amazon, Apple, NVIDIA, Netflix, ByteDance, Scale AI, Cohere, Databricks, Perplexity, Adobe, Airbnb, Applied Intuition, Atlassian, Aurora, C3 AI, Capital One, Citadel, Coinbase, Datadog, Decagon, DoorDash, eBay, Figma, Glean, Grammarly, Harvey, IBM, Jane Street, LinkedIn, Luma AI, Lyft, Mercor, Nuro, Oracle, PayPal, Pinterest, Reddit, Roblox, Shopify, Sierra, Snap, Snowflake, Spotify, Tesla, TikTok, Uber, Walmart, Waymo, Workday, xAI, Yahoo, Zoox.
+
+An interactive engineering workbook for understanding, experimenting with, evaluating, and shipping AI systems. Everything is free. Interview prep, every lesson outline and each module's free lessons are open to read; a free account unlocks the other lessons and keeps your progress. Contact: support@llmdojo.dev.
+
+## Core pages
+- [Home](https://llmdojo.dev/index.md): the modules, interview prep by module and the playground
+- [Curriculum](https://llmdojo.dev/curriculum.md): Seven modules, from tokens and sampling to production AI systems.
+- [Interview prep](https://llmdojo.dev/interview.md): 492 questions across 47 topics, each linking to its model answer
+- [Interview questions by company](https://llmdojo.dev/interview/companies.md): AI and ML engineer interview questions candidates reported at OpenAI, Anthropic, Google, Meta, Amazon, NVIDIA and more, each with a model answer.
+- [Neural network playground](https://llmdojo.dev/playground.md): Train a neural network live in your browser, no code: pick the data, layers and learning rate, then watch it learn. Starts with a one-minute guided tour.
+- [GPT-2 in your browser](https://llmdojo.dev/playground/gpt2.md): GPT-2 small running on your device: prompt it and see the top candidates behind every token
+- [Glossary](https://llmdojo.dev/glossary.md): Every term used in the lessons, with a short definition and where it is taught.
+
+## Course
+- [Module 01: Model Foundations](https://llmdojo.dev/learn/model-foundations.md): How networks learn, tokenization, embeddings, attention, sampling, context windows, and the KV cache.
+  - [How a Network Learns: Loss and Gradient Descent](https://llmdojo.dev/learn/model-foundations/how-networks-learn.md): Describe a neural network as a function whose behaviour is set by its parameters (weights and biases), and count a small network's parameters.
+  - [Tokenization: From Text to Token IDs](https://llmdojo.dev/learn/model-foundations/tokenization.md): Explain what a token is and trace text to tokens to integer IDs to an embedding lookup.
+  - [Embeddings: From Token IDs to Vectors](https://llmdojo.dev/learn/model-foundations/embeddings.md): Explain an embedding lookup as selecting a row of a learned vocabulary × dimension matrix, and estimate the table's parameter count.
+  - [Attention: How Tokens Use Their Context](https://llmdojo.dev/learn/model-foundations/attention.md): Explain why a static token embedding cannot represent a word's meaning in context, and what attention adds.
+  - [Next-Token Prediction and Sampling](https://llmdojo.dev/learn/model-foundations/sampling.md): Explain how the LM head turns the last position's vector into one logit per vocabulary token, and how softmax turns logits into a probability distribution.
+  - [Context Windows, Prefill and the KV Cache](https://llmdojo.dev/learn/model-foundations/context.md): Explain the context window as a hard limit on positions (GPT-2 small: n_positions = 1,024) shared by the prompt and the generated tokens, and what happens when an input exceeds it.
+  - [Hallucination and the Limits of Next-Token Prediction](https://llmdojo.dev/learn/model-foundations/limits.md): Explain why a model trained to predict likely continuations can produce fluent text that is false, and define hallucination (intrinsic and extrinsic).
+- [Module 02: Inference and Model Optimization](https://llmdojo.dev/learn/inference-optimization.md): Prefill versus decode, latency and throughput, quantization, batching, and cost per request.
+  - [Measuring Inference: Latency, Throughput and Goodput](https://llmdojo.dev/learn/inference-optimization/measuring-inference.md): Explain why streaming changes what a user waits for, and separate time to first token, time per output token and total latency in a measured stream.
+  - [Where the Time Goes: Memory, Compute and Batching](https://llmdojo.dev/learn/inference-optimization/where-the-time-goes.md): Tell compute-bound from memory bandwidth-bound work, and explain operations per byte (arithmetic intensity).
+  - [Precision and Quantization: Fewer Bytes per Weight](https://llmdojo.dev/learn/inference-optimization/precision-and-quantization.md): Compute a model's weight memory from its parameter count and bits per weight.
+  - [Caching Repeated Work: Prompts, Prefixes and Answers](https://llmdojo.dev/learn/inference-optimization/caching-repeated-work.md): Tell apart the three scopes of reuse: the KV cache within a request, a prompt (prefix) cache across requests, and an answer cache in front of the model.
+  - [Cost per Request and per Useful Answer](https://llmdojo.dev/learn/inference-optimization/cost-per-request.md): Compute an API request's cost from its input and output token counts and their separate prices, and explain why output usually dominates.
+  - [Benchmarking Inference, and the Module Capstone](https://llmdojo.dev/learn/inference-optimization/benchmarks-and-capstone.md): List what a fair inference benchmark holds fixed (model, precision, prompt and reply lengths, batch and concurrency, warm-up, repeats, percentiles, environment, unit) and spot a comparison that breaks one of them.
+- [Module 03: Prompt and Context Engineering](https://llmdojo.dev/learn/prompt-context-engineering.md): Instruction hierarchy, structured outputs, context selection, prompt regression tests, and injection.
+  - [Anatomy of a Prompt: Roles, Templates and Instruction Hierarchy](https://llmdojo.dev/learn/prompt-context-engineering/prompt-anatomy.md): Name the parts of a prompt (task description, examples, the task) and identify each in a real prompt.
+  - [Few-Shot Examples and Structured Outputs](https://llmdojo.dev/learn/prompt-context-engineering/examples-and-structured-outputs.md): Explain in-context learning, zero-shot and few-shot prompting, and what AI Engineering reports about how much examples help stronger models.
+  - [Choosing Context: Selection, Ordering and Compression](https://llmdojo.dev/learn/prompt-context-engineering/context-selection.md): Treat the context as a budget: explain how each added token costs money, prefill time and window space.
+  - [Tool Instructions and Constrained Outputs](https://llmdojo.dev/learn/prompt-context-engineering/tools-and-constrained-outputs.md): Name the parts of a tool definition (name, description, JSON-schema parameters) and explain why its wording acts as a prompt.
+  - [Versioning Prompts and Catching Regressions](https://llmdojo.dev/learn/prompt-context-engineering/prompt-versioning.md): Keep prompts separate from code, give each version an id, and log the prompt version, model and settings with every output.
+  - [Prompt Injection and Trust Boundaries](https://llmdojo.dev/learn/prompt-context-engineering/prompt-injection.md): Explain why prompt injection exists: instructions and data reach the model as one token stream.
+- [Module 04: Evaluation and Experimentation](https://llmdojo.dev/learn/evaluation-experimentation.md): Success criteria, metrics, LLM-as-judge limits, baselines, ablations, and error analysis.
+  - [Success Criteria: Deciding What Good Means](https://llmdojo.dev/learn/evaluation-experimentation/success-criteria.md): Explain evaluation-driven development: write down how an application will be evaluated before building it, and why a deployed system nobody can evaluate is a liability.
+  - [Scoring Against References: Exact, Lexical and Semantic](https://llmdojo.dev/learn/evaluation-experimentation/reference-scoring.md): Tell exact evaluation from subjective evaluation, and prefer exact methods where a task allows them.
+  - [Using a Model as a Judge](https://llmdojo.dev/learn/evaluation-experimentation/ai-as-a-judge.md): Explain why AI judges are widely used, and treat a judge as a system of model, prompt and sampling settings.
+  - [Comparing Systems You Can Trust](https://llmdojo.dev/learn/evaluation-experimentation/comparing-systems.md): Choose baselines for a result: random, the simplest approach, the current system, and people.
+  - [Error Analysis: Finding What Goes Wrong](https://llmdojo.dev/learn/evaluation-experimentation/error-analysis.md): Read real outputs, failing and passing, before choosing a fix, and inspect them by source, slice and time.
+- [Module 05: Retrieval and Knowledge Systems](https://llmdojo.dev/learn/retrieval-knowledge-systems.md): Chunking, dense, sparse and hybrid retrieval, reranking, grounding, and RAG failure analysis.
+  - [How RAG Works: Retrieve, Then Generate](https://llmdojo.dev/learn/retrieval-knowledge-systems/rag-architecture.md): Describe retrieval-augmented generation as retrieve-then-generate, and where the pattern and the name come from.
+  - [Term-Based and Embedding Retrieval](https://llmdojo.dev/learn/retrieval-knowledge-systems/term-and-embedding-retrieval.md): Compute term frequency, inverse document frequency and a TF-IDF score, and explain why rare terms weigh more.
+  - [Hybrid Search and Reranking](https://llmdojo.dev/learn/retrieval-knowledge-systems/hybrid-search-and-reranking.md): Combine retrievers in sequence or in parallel, and say what each pattern can lose.
+  - [Chunking and Indexing](https://llmdojo.dev/learn/retrieval-knowledge-systems/chunking-and-indexing.md): Explain why documents are chunked, and which model limits bound chunk size.
+  - [Evaluating RAG: Retrieval, Grounding and Failures](https://llmdojo.dev/learn/retrieval-knowledge-systems/evaluating-rag.md): Evaluate a RAG system component by component (embeddings, retrieval, generation) and end to end.
+- [Module 06: Agents and Harness Engineering](https://llmdojo.dev/learn/agents-harness-engineering.md): Tool calling, control flow, state, retries, traces, termination conditions, and bounded autonomy.
+  - [Agents, Tools and the Loop](https://llmdojo.dev/learn/agents-harness-engineering/agents-and-the-loop.md): Define an agent by its environment and the actions its tools allow.
+  - [Workflows or Agents: Who Decides the Next Step](https://llmdojo.dev/learn/agents-harness-engineering/workflows-and-agents.md): Tell a workflow from an agent by who chooses the next step: code or the model.
+  - [State, Memory and Context Over Many Steps](https://llmdojo.dev/learn/agents-harness-engineering/state-and-memory.md): Place information in internal knowledge, short-term memory (the context) or long-term memory by how often it's needed.
+  - [When Steps Fail: Retries, Timeouts, Idempotency and Checkpoints](https://llmdojo.dev/learn/agents-harness-engineering/failures-and-recovery.md): Sort tool failures into transient, overload and permanent, and route each to a retry, a backoff, or the model.
+  - [Traces and Evaluating Agents](https://llmdojo.dev/learn/agents-harness-engineering/traces-and-evaluation.md): Log everything an agent does and link it into traces showing each step's inputs, outputs, time and cost.
+  - [Bounded Autonomy: Limits, Permissions and Sandboxes](https://llmdojo.dev/learn/agents-harness-engineering/bounded-autonomy.md): Name the three root causes of excessive agency (functionality, permissions, autonomy) and limit each.
+- [Module 07: Production AI Systems](https://llmdojo.dev/learn/production-ai-systems.md): Routing, fallbacks, budgets, caching, observability, safety boundaries, and when to fine-tune.
+  - [Choosing and Routing Models](https://llmdojo.dev/learn/production-ai-systems/model-selection-and-routing.md): Choose a model by filtering on hard attributes, narrowing with public information, evaluating on your own data, and monitoring.
+  - [Fallbacks and Graceful Degradation](https://llmdojo.dev/learn/production-ai-systems/fallbacks-and-degradation.md): Design a ladder of fallbacks that ends in an honest response rather than a hang.
+  - [Budgets, Rate Limits and Usage Controls](https://llmdojo.dev/learn/production-ai-systems/budgets-and-usage-controls.md): Set cost, rate and latency budgets as requirements, each with a planned behaviour when reached.
+  - [Observability and Incident Analysis](https://llmdojo.dev/learn/production-ai-systems/observability-and-incidents.md): Use metrics, logs and traces in sequence, and judge observability by MTTD, MTTR and change failure rate.
+  - [Guardrails and Safe Deployment](https://llmdojo.dev/learn/production-ai-systems/guardrails-and-safe-deployment.md): Place guardrails on inputs and outputs, each with a policy for what happens when it fires.
+  - [When to Fine-Tune, and a Production-Readiness Plan](https://llmdojo.dev/learn/production-ai-systems/when-to-fine-tune.md): Place fine-tuning after prompting and retrieval in the adaptation workflow, with evaluation throughout.
+
+## Interview questions by company
+- [OpenAI interview questions](https://llmdojo.dev/interview/companies/openai.md): 9 questions candidates reported at OpenAI, with answers
+- [Anthropic interview questions](https://llmdojo.dev/interview/companies/anthropic.md): 10 questions candidates reported at Anthropic, with answers
+- [Mistral AI interview questions](https://llmdojo.dev/interview/companies/mistral-ai.md): 16 questions candidates reported at Mistral AI, with answers
+- [Meta interview questions](https://llmdojo.dev/interview/companies/meta.md): 9 questions candidates reported at Meta, with answers
+- [Microsoft interview questions](https://llmdojo.dev/interview/companies/microsoft.md): 11 questions candidates reported at Microsoft, with answers
+- [Google interview questions](https://llmdojo.dev/interview/companies/google.md): 11 questions candidates reported at Google, with answers
+- [Amazon interview questions](https://llmdojo.dev/interview/companies/amazon.md): 13 questions candidates reported at Amazon, with answers
+- [Apple interview questions](https://llmdojo.dev/interview/companies/apple.md): 6 questions candidates reported at Apple, with answers
+- [NVIDIA interview questions](https://llmdojo.dev/interview/companies/nvidia.md): 6 questions candidates reported at NVIDIA, with answers
+- [Netflix interview questions](https://llmdojo.dev/interview/companies/netflix.md): 7 questions candidates reported at Netflix, with answers
+- [ByteDance interview questions](https://llmdojo.dev/interview/companies/bytedance.md): 8 questions candidates reported at ByteDance, with answers
+- [Scale AI interview questions](https://llmdojo.dev/interview/companies/scale-ai.md): 7 questions candidates reported at Scale AI, with answers
+- [Cohere interview questions](https://llmdojo.dev/interview/companies/cohere.md): 7 questions candidates reported at Cohere, with answers
+- [Databricks interview questions](https://llmdojo.dev/interview/companies/databricks.md): 4 questions candidates reported at Databricks, with answers
+- [Perplexity interview questions](https://llmdojo.dev/interview/companies/perplexity.md): 3 questions candidates reported at Perplexity, with answers
+- [Adobe interview questions](https://llmdojo.dev/interview/companies/adobe.md): 4 questions candidates reported at Adobe, with answers
+- [Airbnb interview questions](https://llmdojo.dev/interview/companies/airbnb.md): 4 questions candidates reported at Airbnb, with answers
+- [Applied Intuition interview questions](https://llmdojo.dev/interview/companies/applied-intuition.md): 3 questions candidates reported at Applied Intuition, with answers
+- [Atlassian interview questions](https://llmdojo.dev/interview/companies/atlassian.md): 3 questions candidates reported at Atlassian, with answers
+- [Aurora interview questions](https://llmdojo.dev/interview/companies/aurora.md): 1 questions candidates reported at Aurora, with answers
+- [C3 AI interview questions](https://llmdojo.dev/interview/companies/c3-ai.md): 4 questions candidates reported at C3 AI, with answers
+- [Capital One interview questions](https://llmdojo.dev/interview/companies/capital-one.md): 4 questions candidates reported at Capital One, with answers
+- [Citadel interview questions](https://llmdojo.dev/interview/companies/citadel.md): 2 questions candidates reported at Citadel, with answers
+- [Coinbase interview questions](https://llmdojo.dev/interview/companies/coinbase.md): 1 questions candidates reported at Coinbase, with answers
+- [Datadog interview questions](https://llmdojo.dev/interview/companies/datadog.md): 3 questions candidates reported at Datadog, with answers
+- [Decagon interview questions](https://llmdojo.dev/interview/companies/decagon.md): 3 questions candidates reported at Decagon, with answers
+- [DoorDash interview questions](https://llmdojo.dev/interview/companies/doordash.md): 3 questions candidates reported at DoorDash, with answers
+- [eBay interview questions](https://llmdojo.dev/interview/companies/ebay.md): 2 questions candidates reported at eBay, with answers
+- [Figma interview questions](https://llmdojo.dev/interview/companies/figma.md): 4 questions candidates reported at Figma, with answers
+- [Glean interview questions](https://llmdojo.dev/interview/companies/glean.md): 2 questions candidates reported at Glean, with answers
+- [Grammarly interview questions](https://llmdojo.dev/interview/companies/grammarly.md): 1 questions candidates reported at Grammarly, with answers
+- [Harvey interview questions](https://llmdojo.dev/interview/companies/harvey.md): 6 questions candidates reported at Harvey, with answers
+- [IBM interview questions](https://llmdojo.dev/interview/companies/ibm.md): 1 questions candidates reported at IBM, with answers
+- [Jane Street interview questions](https://llmdojo.dev/interview/companies/jane-street.md): 1 questions candidates reported at Jane Street, with answers
+- [LinkedIn interview questions](https://llmdojo.dev/interview/companies/linkedin.md): 5 questions candidates reported at LinkedIn, with answers
+- [Luma AI interview questions](https://llmdojo.dev/interview/companies/luma-ai.md): 3 questions candidates reported at Luma AI, with answers
+- [Lyft interview questions](https://llmdojo.dev/interview/companies/lyft.md): 4 questions candidates reported at Lyft, with answers
+- [Mercor interview questions](https://llmdojo.dev/interview/companies/mercor.md): 5 questions candidates reported at Mercor, with answers
+- [Nuro interview questions](https://llmdojo.dev/interview/companies/nuro.md): 2 questions candidates reported at Nuro, with answers
+- [Oracle interview questions](https://llmdojo.dev/interview/companies/oracle.md): 1 questions candidates reported at Oracle, with answers
+- [PayPal interview questions](https://llmdojo.dev/interview/companies/paypal.md): 4 questions candidates reported at PayPal, with answers
+- [Pinterest interview questions](https://llmdojo.dev/interview/companies/pinterest.md): 6 questions candidates reported at Pinterest, with answers
+- [Reddit interview questions](https://llmdojo.dev/interview/companies/reddit.md): 3 questions candidates reported at Reddit, with answers
+- [Roblox interview questions](https://llmdojo.dev/interview/companies/roblox.md): 3 questions candidates reported at Roblox, with answers
+- [Shopify interview questions](https://llmdojo.dev/interview/companies/shopify.md): 2 questions candidates reported at Shopify, with answers
+- [Sierra interview questions](https://llmdojo.dev/interview/companies/sierra.md): 2 questions candidates reported at Sierra, with answers
+- [Snap interview questions](https://llmdojo.dev/interview/companies/snap.md): 8 questions candidates reported at Snap, with answers
+- [Snowflake interview questions](https://llmdojo.dev/interview/companies/snowflake.md): 2 questions candidates reported at Snowflake, with answers
+- [Spotify interview questions](https://llmdojo.dev/interview/companies/spotify.md): 2 questions candidates reported at Spotify, with answers
+- [Tesla interview questions](https://llmdojo.dev/interview/companies/tesla.md): 4 questions candidates reported at Tesla, with answers
+- [TikTok interview questions](https://llmdojo.dev/interview/companies/tiktok.md): 10 questions candidates reported at TikTok, with answers
+- [Uber interview questions](https://llmdojo.dev/interview/companies/uber.md): 5 questions candidates reported at Uber, with answers
+- [Walmart interview questions](https://llmdojo.dev/interview/companies/walmart.md): 2 questions candidates reported at Walmart, with answers
+- [Waymo interview questions](https://llmdojo.dev/interview/companies/waymo.md): 6 questions candidates reported at Waymo, with answers
+- [Workday interview questions](https://llmdojo.dev/interview/companies/workday.md): 1 questions candidates reported at Workday, with answers
+- [xAI interview questions](https://llmdojo.dev/interview/companies/xai.md): 1 questions candidates reported at xAI, with answers
+- [Yahoo interview questions](https://llmdojo.dev/interview/companies/yahoo.md): 1 questions candidates reported at Yahoo, with answers
+- [Zoox interview questions](https://llmdojo.dev/interview/companies/zoox.md): 1 questions candidates reported at Zoox, with answers
+
+## Machine-readable
+- [Full content](https://llmdojo.dev/llms-full.txt): the core pages, course outline, every company question with its answer, and the glossary in one file
+- [Markdown catalog](https://llmdojo.dev/api/md/_catalog): every page that has a markdown version, as JSON
+- [Sitemap](https://llmdojo.dev/sitemap.xml)
+- [AI usage policy](https://llmdojo.dev/ai.txt)

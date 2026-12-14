@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<settings>
+  <localRepository>/Users/duanxuhui/.m2/repository</localRepository>
+  <mirrors>
+    <mirror>
+      <id>tencent</id>
+      <mirrorOf>*</mirrorOf>
+      <name>腾讯云公共仓库</name>
+      <url>https://mirrors.cloud.tencent.com/nexus/repository/maven-public/</url>
+    </mirror>
+  </mirrors>
+</settings>

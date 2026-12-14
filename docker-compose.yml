@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine   # 本机已有该镜像,避免拉取 postgres:16
+    container_name: llmdojo-postgres
+    environment:
+      POSTGRES_DB: llmdojo
+      POSTGRES_USER: llmdojo
+      POSTGRES_PASSWORD: llmdojo
+    ports:
+      - "5433:5432"   # 宿主机 5432 已被本机原生 PostgreSQL 占用
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
